@@ -1,0 +1,134 @@
+[
+  {
+    "lote_id": "LOT-001",
+    "alimento": "Leche pasteurizada",
+    "categoria": "lacteos",
+    "cantidad_kg": 45.0,
+    "dias_para_vencer": 1,
+    "dias_cobertura": 2.0,
+    "requiere_frio": true,
+    "temperatura_actual": 4.0,
+    "empaque_integro": true
+  },
+  {
+    "lote_id": "LOT-002",
+    "alimento": "Yogur natural en cubetas",
+    "categoria": "lacteos",
+    "cantidad_kg": 60.0,
+    "dias_para_vencer": 4,
+    "dias_cobertura": 3.5,
+    "requiere_frio": true,
+    "temperatura_actual": 9.2,
+    "empaque_integro": true
+  },
+  {
+    "lote_id": "LOT-003",
+    "alimento": "Pollo fresco despresado",
+    "categoria": "carnicos",
+    "cantidad_kg": 85.0,
+    "dias_para_vencer": 2,
+    "dias_cobertura": 1.5,
+    "requiere_frio": true,
+    "temperatura_actual": 8.5,
+    "empaque_integro": true
+  },
+  {
+    "lote_id": "LOT-004",
+    "alimento": "Pan artesanal de molde",
+    "categoria": "panaderia",
+    "cantidad_kg": 28.5,
+    "dias_para_vencer": 1,
+    "dias_cobertura": 1.0,
+    "requiere_frio": false,
+    "temperatura_actual": 21.0,
+    "empaque_integro": true
+  },
+  {
+    "lote_id": "LOT-005",
+    "alimento": "Tomates maduros en cajones",
+    "categoria": "verduras",
+    "cantidad_kg": 72.0,
+    "dias_para_vencer": 3,
+    "dias_cobertura": 2.5,
+    "requiere_frio": false,
+    "temperatura_actual": 19.5,
+    "empaque_integro": true
+  },
+  {
+    "lote_id": "LOT-006",
+    "alimento": "Manzanas rojas de huerta",
+    "categoria": "frutas",
+    "cantidad_kg": 40.0,
+    "dias_para_vencer": 4,
+    "dias_cobertura": 3.0,
+    "requiere_frio": false,
+    "temperatura_actual": 18.0,
+    "empaque_integro": true
+  },
+  {
+    "lote_id": "LOT-007",
+    "alimento": "Arroz blanco en sacos",
+    "categoria": "granos",
+    "cantidad_kg": 150.0,
+    "dias_para_vencer": 180,
+    "dias_cobertura": 14.0,
+    "requiere_frio": false,
+    "temperatura_actual": 22.0,
+    "empaque_integro": true
+  },
+  {
+    "lote_id": "LOT-008",
+    "alimento": "Lentejas secas empaquetadas",
+    "categoria": "granos",
+    "cantidad_kg": 45.0,
+    "dias_para_vencer": 240,
+    "dias_cobertura": 5.0,
+    "requiere_frio": false,
+    "temperatura_actual": 21.5,
+    "empaque_integro": true
+  },
+  {
+    "lote_id": "LOT-009",
+    "alimento": "Queso fresco campesino",
+    "categoria": "lacteos",
+    "cantidad_kg": 18.0,
+    "dias_para_vencer": 5,
+    "dias_cobertura": 2.0,
+    "requiere_frio": true,
+    "temperatura_actual": 4.5,
+    "empaque_integro": false
+  },
+  {
+    "lote_id": "LOT-010",
+    "alimento": "Carne bovina congelada",
+    "categoria": "carnicos",
+    "cantidad_kg": 95.0,
+    "dias_para_vencer": 30,
+    "dias_cobertura": 9.0,
+    "requiere_frio": true,
+    "temperatura_actual": -18.0,
+    "empaque_integro": true
+  },
+  {
+    "lote_id": "LOT-011",
+    "alimento": "Espinacas frescas lavadas",
+    "categoria": "verduras",
+    "cantidad_kg": 55.0,
+    "dias_para_vencer": 4,
+    "dias_cobertura": 2.0,
+    "requiere_frio": true,
+    "temperatura_actual": 3.5,
+    "empaque_integro": true
+  },
+  {
+    "lote_id": "LOT-012",
+    "alimento": "Ensalada mixta lista",
+    "categoria": "verduras",
+    "cantidad_kg": 12.0,
+    "dias_para_vencer": 0,
+    "dias_cobertura": 0.5,
+    "requiere_frio": true,
+    "temperatura_actual": 4.0,
+    "empaque_integro": true
+  }
+]
