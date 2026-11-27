@@ -1,0 +1,35 @@
+start: regla+
+
+regla: _SI expr_o _ENTONCES _ACCION STRING
+
+?expr_o: expr_y
+       | expr_o _O expr_y          -> op_o
+
+?expr_y: comparacion
+       | expr_y _Y comparacion     -> op_y
+
+?comparacion: atomo OPERADOR atomo -> comparacion
+            | atomo
+            | "(" expr_o ")"
+
+?atomo: BOOLEANO                   -> literal_booleano
+      | NUMBER                     -> literal_numero
+      | STRING                     -> literal_cadena
+      | IDENTIFICADOR              -> variable
+
+_SI.3: /\bSI\b/
+_ENTONCES.3: /\bENTONCES\b/
+_ACCION.3: /\bACCION\b/
+_Y.3: /\bY\b/
+_O.3: /\bO\b/
+
+BOOLEANO.2: /\b(VERDADERO|FALSO)\b/
+OPERADOR: "==" | "!=" | "<=" | ">=" | "<" | ">"
+NUMBER: /-?\d+(\.\d+)?/
+STRING: /"[^"\r\n]*"/
+IDENTIFICADOR.1: /[a-z][a-z0-9_]*/
+
+COMENTARIO: /#[^\n]*/
+%import common.WS
+%ignore WS
+%ignore COMENTARIO
