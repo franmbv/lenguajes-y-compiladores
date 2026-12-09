@@ -1,0 +1,135 @@
+// Escenario Operativo A: Patrulla perimetral con evasion dinamica de obstaculos
+// y gestion critica de bateria en ruta (Lenguaje AERO).
+
+mision Patrulla_Perimetral_A
+
+    // Umbrales operativos y constantes de mision
+    const BATERIA_CRITICA = 18%;
+    const BATERIA_EMERGENCIA = 10%;
+    const DISTANCIA_SEGURA = 3.5m;
+    const ALTITUD_CRUCERO = 15.0m;
+    const INCREMENTO_EVASION = 4.0m;
+    const MAX_PUNTOS = 4;
+    const MAX_EVASIONES = 3;
+
+    // Variables de estado y telemetria
+    var mision_activa = verdadero;
+    var motores_armados = falso;
+    var retorno_emergencia = falso;
+    var punto_actual = 1;
+    var evasiones_consecutivas = 0;
+
+    var pos_x = 0.0m;
+    var pos_y = 0.0m;
+    var destino_x = 0.0m;
+    var destino_y = 0.0m;
+
+    var bateria_actual = 0%;
+    var dist_obstaculo = 0.0m;
+    var altitud_actual = 0.0m;
+
+    // Verificacion inicial antes de iniciar el vuelo de patrulla
+    si leer_bateria() >= BATERIA_CRITICA entonces
+        armar_motores();
+        motores_armados = verdadero;
+        despegar(ALTITUD_CRUCERO);
+        registrar_evento("Despegue completado. Iniciando patrulla perimetral.");
+    sino
+        registrar_evento("Bateria inicial insuficiente. Patrulla cancelada en tierra.");
+        mision_activa = falso;
+    fin_si
+
+    // Bucle principal de patrulla mientras la mision permanezca activa
+    mientras mision_activa y (punto_actual <= MAX_PUNTOS) hacer
+        // Seleccion de coordenadas del waypoint actual
+        si punto_actual == 1 entonces
+            destino_x = 50.0m;
+            destino_y = 0.0m;
+        sino_si punto_actual == 2 entonces
+            destino_x = 50.0m;
+            destino_y = 50.0m;
+        sino_si punto_actual == 3 entonces
+            destino_x = 0.0m;
+            destino_y = 50.0m;
+        sino
+            destino_x = 0.0m;
+            destino_y = 0.0m;
+        fin_si
+
+        // Lectura periodica de sensores de energia, proximidad y altitud
+        bateria_actual = leer_bateria();
+        dist_obstaculo = distancia_obstaculo();
+        altitud_actual = leer_altitud();
+
+        // Prioridad 1: Gestion critica de bateria LiPo
+        si bateria_actual < BATERIA_EMERGENCIA entonces
+            activar_baliza();
+            registrar_evento("EMERGENCIA: Bateria por debajo del 10%. Aterrizaje controlado inmediato.");
+            estabilizar();
+            aterrizar_seguro();
+            retorno_emergencia = verdadero;
+            mision_activa = falso;
+
+        sino_si bateria_actual < BATERIA_CRITICA entonces
+            activar_baliza();
+            registrar_evento("ALERTA CRITICA: Bateria menor al 18%. Abortando ruta y activando RTL.");
+            estabilizar();
+            activar_retorno_base();
+            aterrizar_seguro();
+            retorno_emergencia = verdadero;
+            mision_activa = falso;
+
+        // Prioridad 2: Evasion dinamica de obstaculos por debajo del umbral seguro
+        sino_si dist_obstaculo < DISTANCIA_SEGURA entonces
+            registrar_evento("Obstaculo detectado debajo de 3.5m. Suspendiendo avance y ascendiendo.");
+            estabilizar();
+            mover_a(pos_x, pos_y, altitud_actual + INCREMENTO_EVASION);
+            estabilizar();
+
+            // Reevaluacion del entorno tras el ascenso compensatorio
+            dist_obstaculo = distancia_obstaculo();
+            si dist_obstaculo >= DISTANCIA_SEGURA entonces
+                registrar_evento("Entorno despejado tras evasion. Reanudando avance al waypoint.");
+                mover_a(destino_x, destino_y, altitud_actual + INCREMENTO_EVASION);
+                pos_x = destino_x;
+                pos_y = destino_y;
+                punto_actual = punto_actual + 1;
+                evasiones_consecutivas = 0;
+            sino
+                evasiones_consecutivas = evasiones_consecutivas + 1;
+                registrar_evento("Obstaculo persiste luego de maniobra de ascenso.");
+
+                si evasiones_consecutivas >= MAX_EVASIONES entonces
+                    activar_baliza();
+                    registrar_evento("ABORTAR: Maximo de evasiones consecutivas alcanzado. Retorno a base.");
+                    activar_retorno_base();
+                    aterrizar_seguro();
+                    retorno_emergencia = verdadero;
+                    mision_activa = falso;
+                fin_si
+            fin_si
+
+        // Prioridad 3: Desplazamiento nominal hacia el waypoint asignado
+        sino
+            mover_a(destino_x, destino_y, ALTITUD_CRUCERO);
+            pos_x = destino_x;
+            pos_y = destino_y;
+            evasiones_consecutivas = 0;
+            registrar_evento("Waypoint alcanzado de forma nominal.");
+            punto_actual = punto_actual + 1;
+        fin_si
+    fin_mientras
+
+    // Cierre seguro: retorno nominal si no hubo aborto y desarmado garantizado
+    si motores_armados entonces
+        si no retorno_emergencia entonces
+            registrar_evento("Ruta de patrulla completada. Retornando a base.");
+            activar_retorno_base();
+            aterrizar_seguro();
+        fin_si
+        desarmar_motores();
+        motores_armados = falso;
+        registrar_evento("Motores desarmados. Ciclo de patrulla finalizado con seguridad.");
+    fin_si
+
+fin_mision

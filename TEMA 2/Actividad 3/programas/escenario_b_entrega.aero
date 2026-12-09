@@ -1,0 +1,125 @@
+// Escenario Operativo B: Mision de entrega y respuesta en entorno variable
+// con validacion pre-vuelo y plan alternativo seguro (Lenguaje AERO).
+
+mision Entrega_Adaptativa_B
+
+    // Parametros de seguridad energetica, termica y de despeje
+    const BATERIA_MIN_DESPEGUE = 40%;
+    const BATERIA_MIN_MARGEN = 22%;
+    const VOLTAJE_MIN_DESPEGUE = 14.4V;
+    const VOLTAJE_MIN_MARGEN = 14.0V;
+    const TEMP_MAX_DESPEGUE = 55C;
+    const TEMP_MAX_MARGEN = 58C;
+    const DESPEJE_MINIMO = 4.0m;
+    const MAX_REINTENTOS = 3;
+
+    // Coordenadas objetivo, punto de espera seguro y siguiente punto de control
+    var destino_x = 120.0m;
+    var destino_y = 85.0m;
+    var altitud_objetivo = 18.0m;
+
+    var espera_x = 60.0m;
+    var espera_y = 40.0m;
+
+    var siguiente_x = 180.0m;
+    var siguiente_y = 95.0m;
+
+    // Variables de control de estado y telemetria
+    var motores_armados = falso;
+    var entrega_completada = falso;
+    var abortar_mision = falso;
+    var intentos_adversos = 0;
+
+    var bateria = 0%;
+    var voltaje = 0.0V;
+    var temp_bateria = 0C;
+    var dist_obstaculo = 0.0m;
+    var drone_estable = falso;
+
+    // Evaluacion de condiciones iniciales antes de armar motores o despegar
+    bateria = leer_bateria();
+    voltaje = leer_voltaje();
+    temp_bateria = leer_temperatura_bateria();
+    dist_obstaculo = distancia_obstaculo();
+
+    si (bateria >= BATERIA_MIN_DESPEGUE) y (voltaje >= VOLTAJE_MIN_DESPEGUE) y (temp_bateria <= TEMP_MAX_DESPEGUE) y (dist_obstaculo >= DESPEJE_MINIMO) entonces
+        registrar_evento("Condiciones iniciales verificadas. Armando motores y despegando.");
+        armar_motores();
+        motores_armados = verdadero;
+        despegar(altitud_objetivo);
+
+        // Fase de aproximacion, verificacion en vuelo y entrega adaptativa
+        mientras (no entrega_completada) y (no abortar_mision) hacer
+            bateria = leer_bateria();
+            voltaje = leer_voltaje();
+            temp_bateria = leer_temperatura_bateria();
+            dist_obstaculo = distancia_obstaculo();
+            drone_estable = es_estable();
+
+            // Perdida de margen energetico o sobretemperatura en vuelo
+            si (bateria < BATERIA_MIN_MARGEN) o (voltaje < VOLTAJE_MIN_MARGEN) o (temp_bateria > TEMP_MAX_MARGEN) entonces
+                activar_baliza();
+                registrar_evento("ALERTA: Perdida de margen energetico o termico. Activando retorno seguro.");
+                estabilizar();
+                activar_retorno_base();
+                aterrizar_seguro();
+                abortar_mision = verdadero;
+
+            // Lecturas validas y seguras para aproximacion al objetivo
+            sino_si drone_estable y (dist_obstaculo >= DESPEJE_MINIMO) entonces
+                registrar_evento("Entorno seguro y estable. Aproximando al objetivo de entrega.");
+                mover_a(destino_x, destino_y, altitud_objetivo);
+                estabilizar();
+
+                // Reconfirmacion en el punto antes de liberar la carga util
+                si es_estable() y (distancia_obstaculo() >= DESPEJE_MINIMO) entonces
+                    liberar_carga();
+                    registrar_evento("Carga liberada correctamente en objetivo.");
+                    entrega_completada = verdadero;
+
+                    registrar_evento("Continuando al siguiente punto de control.");
+                    mover_a(siguiente_x, siguiente_y, altitud_objetivo);
+                    activar_retorno_base();
+                    aterrizar_seguro();
+                sino
+                    intentos_adversos = intentos_adversos + 1;
+                    registrar_evento("Inestabilidad o proximidad de obstaculo durante aproximacion final.");
+                fin_si
+
+            // Condicion adversa temporal (bloqueo de ruta o falta de estabilidad)
+            sino
+                estabilizar();
+                intentos_adversos = intentos_adversos + 1;
+                registrar_evento("Bloqueo de ruta o inestabilidad detectada. Reevaluando entorno.");
+            fin_si
+
+            // Plan alternativo ante condicion adversa persistente
+            si (no entrega_completada) y (no abortar_mision) y (intentos_adversos >= MAX_REINTENTOS) entonces
+                registrar_evento("Condicion adversa persistente. Ejecutando plan alternativo de seguridad.");
+
+                si distancia_obstaculo() >= DESPEJE_MINIMO entonces
+                    registrar_evento("Trasladando aeronave a punto de espera seguro para aterrizaje.");
+                    mover_a(espera_x, espera_y, altitud_objetivo);
+                    estabilizar();
+                sino
+                    activar_baliza();
+                    registrar_evento("Corredor bloqueado hacia punto de espera. Activando RTL.");
+                    activar_retorno_base();
+                fin_si
+
+                aterrizar_seguro();
+                abortar_mision = verdadero;
+            fin_si
+        fin_mientras
+    sino
+        registrar_evento("Pre-vuelo fallido: energia insuficiente o entorno obstruido. Motores sin armar.");
+    fin_si
+
+    // Garantia operacional: nunca dejar los motores armados al concluir la mision
+    si motores_armados entonces
+        desarmar_motores();
+        motores_armados = falso;
+        registrar_evento("Motores desarmados de forma segura al cierre de la mision.");
+    fin_si
+
+fin_mision
