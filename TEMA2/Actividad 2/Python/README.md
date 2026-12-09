@@ -50,8 +50,7 @@ Al final verás una línea similar a:
 Promedio Python + NumPy (5 ejecuciones): XX.XX ms
 ```
 
-El número exacto depende del equipo. No copies `XX.XX`: usa el promedio que
-imprima tu ejecución. El cronómetro de cada repetición mide los pasos de
+El número exacto depende del equipo. El cronómetro de cada repetición mide los pasos de
 propagación; excluye la creación inicial de los arreglos, el conteo final, la
 carga de Python/NumPy y el arranque del proceso.
 
@@ -67,17 +66,6 @@ Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Name
 python --version
 python -m pip show numpy
 ```
-
-Ejecuta cinco repeticiones y registra los tiempos, el promedio y la memoria
-pico. Mide esta última con una herramienta externa e indica cuál utilizaste;
-el programa no la calcula. Completa la tabla con tus propias mediciones:
-
-| Implementación | CPU, RAM y SO | Tiempos individuales (ms) | Promedio (ms) | Memoria pico (MB) |
-|---|---|---|---:|---:|
-| Python + NumPy | Completar | 1: __; 2: __; 3: __; 4: __; 5: __ | __ | __ |
-
-El promedio es la suma de los tiempos dividida entre cinco. El programa lo
-calcula automáticamente, así que no hay que promediar los tiempos a mano.
 
 ## Enfoque de la implementación
 
