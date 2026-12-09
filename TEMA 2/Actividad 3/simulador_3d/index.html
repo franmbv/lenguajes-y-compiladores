@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Simulador 3D AERO | Control Autónomo de Drones</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>Simulador 3D — DSL AERO</h1>
+      <p>Ejecución en tiempo real de programas <code>.aero</code> sobre un entorno ciberfísico simulado</p>
+    </div>
+    <div class="topbar-status" id="estado-mision" role="status" aria-live="polite">Listo para despegar</div>
+  </header>
+
+  <div class="workspace">
+    <main class="viewport-wrap">
+      <div id="escena-3d" class="viewport"></div>
+      <div class="hud-leyenda" aria-label="Leyenda del mapa 3D">
+        <span><i class="dot dot-base" aria-hidden="true"></i> Base (0,0)</span>
+        <span><i class="dot dot-wp" aria-hidden="true"></i> Waypoint / Destino</span>
+        <span><i class="dot dot-espera" aria-hidden="true"></i> Punto de espera</span>
+        <span><i class="dot dot-obs" aria-hidden="true"></i> Obstáculo / Alerta</span>
+        <span class="hud-hint">Arrastra para rotar · Rueda para zoom</span>
+      </div>
+    </main>
+
+    <aside class="panel" aria-label="Panel de control HMI y telemetría">
+      <section class="card">
+        <h2>Configuración de Misión</h2>
+        <div class="field">
+          <label for="select-escenario">Escenario AERO</label>
+          <select id="select-escenario">
+            <option value="A">Escenario A — Patrulla Perimetral</option>
+            <option value="B">Escenario B — Entrega Adaptativa</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="select-condicion">Condición del entorno simulado</label>
+          <select id="select-condicion"></select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="range-bateria">Batería inicial: <strong id="val-bateria">85%</strong></label>
+            <input id="range-bateria" type="range" min="5" max="100" step="1" value="85">
+          </div>
+          <div class="field">
+            <label for="range-velocidad">Velocidad: <strong id="val-velocidad">1.5x</strong></label>
+            <input id="range-velocidad" type="range" min="0.5" max="4" step="0.5" value="1.5">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-ejecutar" type="button" class="btn-primary">Ejecutar Misión</button>
+          <button id="btn-reiniciar" type="button" class="btn-secondary">Reiniciar</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Telemetría en Vivo</h2>
+        <dl class="telemetry-grid">
+          <div><dt>Posición (x, y, z)</dt><dd id="tel-pos">0.0m, 0.0m, 0.0m</dd></div>
+          <div><dt>Batería LiPo</dt><dd id="tel-bat">85% · 15.6V · 34°C</dd></div>
+          <div><dt>Obstáculo</dt><dd id="tel-obs">15.0m</dd></div>
+          <div><dt>Estabilidad IMU</dt><dd id="tel-est">Estable</dd></div>
+          <div><dt>Motores</dt><dd id="tel-mot">Desarmados</dd></div>
+          <div><dt>Carga / Baliza</dt><dd id="tel-extra">En bodega · Apagada</dd></div>
+        </dl>
+      </section>
+
+      <section class="card card-log">
+        <h2>Bitácora de Eventos (<code>registrar_evento</code>)</h2>
+        <ul id="lista-eventos" class="event-log"></ul>
+      </section>
+
+      <section class="card card-code">
+        <div class="code-header">
+          <h2>Código Fuente AERO</h2>
+          <button id="btn-recargar-codigo" type="button" class="btn-link">Restaurar original</button>
+        </div>
+        <label for="editor-aero" class="visually-hidden">Editor de código fuente en lenguaje AERO</label>
+        <textarea id="editor-aero" spellcheck="false" rows="10"></textarea>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="simulador.js"></script>
+</body>
+</html>
