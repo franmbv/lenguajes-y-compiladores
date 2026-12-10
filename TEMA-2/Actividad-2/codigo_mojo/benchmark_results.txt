@@ -1,0 +1,34 @@
+Benchmark de propagación celular - Mojo
+Fecha: 2026-12-08 21:29:26 -0400
+Ejecuciones: 20 | Malla: 500x500 | Pasos por ejecución: 200 | Celdas recorridas: 50000000
+
+N;tiempo_simulacion_ms;celdas_por_segundo
+1;684.32;73065233
+2;447.99;111609634
+3;433.52;115334933
+4;423.80;117980179
+5;430.75;116076611
+6;398.90;125344698
+7;449.20;111308994
+8;437.73;114225664
+9;416.32;120099923
+10;421.90;118511496
+11;408.41;122425993
+12;403.98;123768503
+13;399.23;125241089
+14;525.04;95230840
+15;504.13;99180767
+16;532.10;93967299
+17;418.58;119451479
+18;412.88;121100562
+19;393.61;127029293
+20;470.64;106238314
+
+Promedio de simulación (ms): 450.651500
+Mediana de simulación (ms): 427.275000
+Desviación estándar poblacional (ms): 66.563483
+Coeficiente de variación (%): 14.77
+Mínimo / máximo de simulación (ms): 393.610000 / 684.320000
+Tiempo total del proceso (s): 9.307031
+Throughput promedio (celdas/s): 112859575
+Celdas activas: 80401

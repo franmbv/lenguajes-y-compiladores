@@ -1,0 +1,34 @@
+Benchmark de propagación celular - R
+Fecha: 2026-12-08 21:28:30 -0400
+Ejecuciones: 20 | Malla: 500x500 | Pasos por ejecución: 200 | Celdas recorridas: 50000000
+
+N;tiempo_simulacion_ms;celdas_por_segundo
+1;1930.000;25906736
+2;2160.000;23148148
+3;2000.000;25000000
+4;2030.000;24630542
+5;2080.000;24038462
+6;2230.000;22421525
+7;2320.000;21551724
+8;2120.000;23584906
+9;2200.000;22727273
+10;2190.000;22831050
+11;2130.000;23474178
+12;2110.000;23696682
+13;1950.000;25641026
+14;2120.000;23584906
+15;2160.000;23148148
+16;2200.000;22727273
+17;2380.000;21008403
+18;2110.000;23696682
+19;2110.000;23696682
+20;2000.000;25000000
+
+Promedio de simulación (ms): 2126.500000
+Mediana de simulación (ms): 2120.000000
+Desviación estándar poblacional (ms): 110.375495
+Coeficiente de variación (%): 5.19
+Mínimo / máximo de simulación (ms): 1930.000000 / 2380.000000
+Tiempo total del proceso (s): 42.963099
+Throughput promedio (celdas/s): 23575717
+Celdas activas: 80401

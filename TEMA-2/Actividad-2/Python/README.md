@@ -13,7 +13,7 @@ activo en el paso anterior.
 
 ```powershell
 python --version
-python -m pip install -r "TEMA 2\Actividad2\Python\requirements.txt"
+python -m pip install -r "TEMA-2\Actividad-2\Python\requirements.txt"
 ```
 
 ## Ejecutar
@@ -21,14 +21,14 @@ python -m pip install -r "TEMA 2\Actividad2\Python\requirements.txt"
 Una ejecución normal:
 
 ```powershell
-python "TEMA 2\Actividad2\Python\simulacionpy.py"
+python "TEMA-2\Actividad-2\Python\simulacionpy.py"
 ```
 
 La respuesta esperada es **80 401 celdas activas**. Para ver una representación
 reducida de la cuadrícula cada 40 pasos:
 
 ```powershell
-python "TEMA 2\Actividad2\Python\simulacionpy.py" --visualizar
+python "TEMA-2\Actividad-2\Python\simulacionpy.py" --visualizar
 ```
 
 No uses `--visualizar` para medir tiempos: imprimir la cuadrícula añade trabajo
@@ -41,7 +41,7 @@ proceso. El programa imprime el tiempo de cada ejecución y calcula el promedio
 con `statistics.fmean`:
 
 ```powershell
-python "TEMA 2\Actividad2\Python\simulacionpy.py" --repeticiones 5
+python "TEMA-2\Actividad-2\Python\simulacionpy.py" --repeticiones 5
 ```
 
 Al final verás una línea similar a:

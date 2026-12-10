@@ -22,8 +22,8 @@ rustc --version
 Compile en modo optimizado:
 
 ```powershell
-rustc --edition=2021 -C opt-level=3 "TEMA2\Actividad 2\Rust\simulacion.rs" -o "TEMA2\Actividad 2\Rust\simulacion.exe"
-& ".\TEMA2\Actividad 2\Rust\simulacion.exe"
+rustc --edition=2021 -C opt-level=3 "TEMA-2\Actividad-2\Rust\simulacion.rs" -o "TEMA-2\Actividad-2\Rust\simulacion.exe"
+& ".\TEMA-2\Actividad-2\Rust\simulacion.exe"
 ```
 
 La compilación se realiza una sola vez y no forma parte del tiempo que imprime
@@ -40,7 +40,7 @@ El argumento `--repeticiones 5` ejecuta la simulación cinco veces dentro del
 mismo proceso. El programa muestra cada duración y calcula el promedio:
 
 ```powershell
-& ".\TEMA2\Actividad 2\Rust\simulacion.exe" --repeticiones 5
+& ".\TEMA-2\Actividad-2\Rust\simulacion.exe" --repeticiones 5
 ```
 
 La salida final será similar a `Promedio Rust (5 ejecuciones): XX.XX ms`.
