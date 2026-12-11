@@ -48,6 +48,10 @@ Usa el valor real que imprima tu programa. La compilación queda fuera del
 cronómetro; cada duración mide la simulación y excluye la inicialización de
 los vectores y el conteo final.
 
+Además de mostrar los resultados en consola, el programa los guarda en
+`benchmark_results.txt` junto al ejecutable. El archivo incluye el tiempo de
+cada repetición y el promedio, y se reemplaza al volver a ejecutar el programa.
+
 ## Medición de esta implementación
 
 Registra CPU, RAM instalada, sistema operativo y versión de `rustc`. En

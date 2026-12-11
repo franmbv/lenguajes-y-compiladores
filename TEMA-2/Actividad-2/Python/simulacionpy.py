@@ -1,8 +1,14 @@
 import argparse
 import statistics
 import time
+from pathlib import Path
 
 import numpy as np
+
+
+def guardar_resultados(resultados: list[str]) -> None:
+    archivo = Path(__file__).with_name("benchmark_results.txt")
+    archivo.write_text("\n".join(resultados) + "\n", encoding="utf-8")
 
 
 def imprimir_mapa(grid: np.ndarray, out_filas: int = 25, out_cols: int = 50) -> None:
@@ -69,16 +75,25 @@ if __name__ == "__main__":
         parser.error("--visualizar no se puede combinar con varias repeticiones")
 
     tiempos_ms = []
+    resultados = []
     for repeticion in range(1, argumentos.repeticiones + 1):
         total_activas, tiempo_ms = simular_propagacion(
             mostrar_pasos=argumentos.visualizar,
             cada_pasos=40,
         )
         tiempos_ms.append(tiempo_ms)
-        print(
+        resultado = (
             f"Python + NumPy - Ejecución {repeticion}/{argumentos.repeticiones} "
             f"| Celdas activas: {total_activas} | Tiempo: {tiempo_ms:.2f} ms"
         )
+        print(resultado)
+        resultados.append(resultado)
 
     promedio_ms = statistics.fmean(tiempos_ms)
-    print(f"Promedio Python + NumPy ({argumentos.repeticiones} ejecuciones): {promedio_ms:.2f} ms")
+    promedio = (
+        f"Promedio Python + NumPy ({argumentos.repeticiones} ejecuciones): "
+        f"{promedio_ms:.2f} ms"
+    )
+    print(promedio)
+    resultados.append(promedio)
+    guardar_resultados(resultados)

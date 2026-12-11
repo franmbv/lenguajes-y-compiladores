@@ -73,6 +73,11 @@ fn obtener_repeticiones() -> Result<usize, String> {
     Ok(repeticiones)
 }
 
+fn guardar_resultados(resultados: &[String]) -> std::io::Result<()> {
+    let archivo = std::env::current_exe()?.with_file_name("benchmark_results.txt");
+    std::fs::write(archivo, format!("{}\n", resultados.join("\n")))
+}
+
 fn main() {
     let repeticiones = match obtener_repeticiones() {
         Ok(repeticiones) => repeticiones,
@@ -83,18 +88,28 @@ fn main() {
     };
 
     let mut tiempos_ms = Vec::with_capacity(repeticiones);
+    let mut resultados = Vec::with_capacity(repeticiones + 1);
     for repeticion in 1..=repeticiones {
         let (total_activas, tiempo_ms) = simular_propagacion(500, 500, 200);
         tiempos_ms.push(tiempo_ms);
-        println!(
+        let resultado = format!(
             "Rust - Ejecución {}/{} | Celdas activas: {} | Tiempo: {:.2} ms",
             repeticion, repeticiones, total_activas, tiempo_ms
         );
+        println!("{}", resultado);
+        resultados.push(resultado);
     }
 
     let promedio_ms = tiempos_ms.iter().sum::<f64>() / repeticiones as f64;
-    println!(
+    let promedio = format!(
         "Promedio Rust ({} ejecuciones): {:.2} ms",
         repeticiones, promedio_ms
     );
+    println!("{}", promedio);
+    resultados.push(promedio);
+
+    if let Err(error) = guardar_resultados(&resultados) {
+        eprintln!("No se pudieron guardar los resultados: {}", error);
+        std::process::exit(1);
+    }
 }

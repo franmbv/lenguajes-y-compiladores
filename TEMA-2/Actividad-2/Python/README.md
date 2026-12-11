@@ -50,6 +50,11 @@ Al final verás una línea similar a:
 Promedio Python + NumPy (5 ejecuciones): XX.XX ms
 ```
 
+Cada ejecución también guarda sus resultados en
+`TEMA-2\Actividad-2\Python\benchmark_results.txt`. El archivo contiene el
+tiempo de cada repetición y el promedio; se reemplaza al volver a ejecutar el
+programa.
+
 El número exacto depende del equipo. El cronómetro de cada repetición mide los pasos de
 propagación; excluye la creación inicial de los arreglos, el conteo final, la
 carga de Python/NumPy y el arranque del proceso.
